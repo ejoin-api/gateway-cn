@@ -1071,6 +1071,119 @@ paths:
 
           headers: {}
       security: []
+  服务器或设备配置URL:
+    post:
+      summary: 接收短信报告内容
+      deprecated: false
+      description: 当设备端口接收到新消息时，自动通过 POST 请求向服务器发送状态报告，附带接收时间戳。
+      tags:
+        - 短信彩信
+      parameters:
+        - name: version
+          in: query
+          description: |-
+            API version.
+            This document describes specification support only
+          required: false
+          schema:
+            type: string
+            default: 1.1
+      requestBody:
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    const: received-sms
+                    description: 报告类型
+                  mac:
+                    type: string
+                    description: 设备MAC地址
+                  sim_src:
+                    type: string
+                    description: >-
+                       是否为远程卡
+                       
+                        - remote: 远程卡
+                        - local: 本地卡
+                  smses:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        is_report:
+                          type: bool
+                          description: 是否为送达报告
+                        port:
+                          type: integer
+                          description: 端口号
+                        slot:
+                          type: integer
+                          description: 卡槽号，远程卡固定为1
+                        slot_name:
+                          type: string
+                          description: 远程卡卡槽名
+                        ts:
+                          type: int
+                          description: 接收到短信的时间戳
+                        from:
+                          type: string
+                          description: 短信发送号码
+                        to:
+                          type: string
+                          description: 短信接收号码
+                        iccid:
+                          type: string
+                          description: ICCID
+                        imei:
+                          type: string
+                          description: IMEI
+                        status:
+                          type: int
+                          description: `is_report` 为`true`时有效; 表示相关短信送达状态，0表示成功
+                        sms:
+                          type: string
+                          description: `is_report` 为`false`时有效; 表示BASE64编码过的接收短信内容
+                      required:
+                        - is_report
+                        - port
+                        - slot
+                        - ts
+                        - from
+                        - to
+                        - iccid
+                        - imei
+                    description: 接收短信数组
+                required:
+                  - type
+                  - mac
+                  - sim_src
+                  - smses
+              examples:
+                '1':
+                  summary: Successful instance
+                  value: 
+                    type: received-sms
+                    mac: 00-30-00-01-02-03
+                    sim_src: remote
+                    smses:
+                      - is_report: false
+                        port: 1
+                        slot: 1
+                        slot_name: 512.001
+                        ts: 1797314406
+                        from: 10086
+                        to: 12345678911
+                        iccid: 866848459272543
+                        imei: 866848459272543
+                        status: ""
+                        sms: 5oKo5aW9
+                        
+          headers: {}
+      security: []
+   
   http://host:port/goip_get_esims.html:
     get:
       summary: 查询ESIM
