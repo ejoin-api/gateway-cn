@@ -1142,10 +1142,12 @@ paths:
                           description: IMEI
                         status:
                           type: int
-                          description: `is_report` 为`true`时有效; 表示相关短信送达状态，0表示成功
+                          description: >-
+                               `is_report` 为`true`时有效; 表示相关短信送达状态，0表示成功
                         sms:
                           type: string
-                          description: `is_report` 为`false`时有效; 表示BASE64编码过的接收短信内容
+                          description: >-
+                              `is_report` 为`false`时有效; 表示BASE64编码过的接收短信内容
                       required:
                         - is_report
                         - port
